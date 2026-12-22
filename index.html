@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>mackey</title>
-<meta name="description" content="言い訳ガチャ、鏡もちタワー、クリスマスツリーかざり、打鍵道場。ブラウザですぐ遊べる無料のゲームとツール。">
-<meta name="claude:search" content="自作ブラウザゲームを大きな絵のカードで紹介する入口ページ。言い訳ガチャ、鏡もちタワー、クリスマスツリーかざり、打鍵道場の4つを選んでそのまま遊べる。黄色い背景に色とりどりのポスターが並ぶ、ゲーム一覧・ポートフォリオ。">
+<meta name="description" content="除夜の鐘チャレンジ、言い訳ガチャ、鏡もちタワー、クリスマスツリーかざり、打鍵道場。ブラウザですぐ遊べる無料のゲームとツール。">
+<meta name="claude:search" content="自作ブラウザゲームを大きな絵のカードで紹介する入口ページ。除夜の鐘チャレンジ、言い訳ガチャ、鏡もちタワー、クリスマスツリーかざり、打鍵道場の5つを選んでそのまま遊べる。黄色い背景に色とりどりのポスターが並ぶ、ゲーム一覧・ポートフォリオ。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Old+Mincho:wght@900&display=swap">
 <style>
 :root{color-scheme:light;--bg:#ffd02e;--ink:#2a1a12;--red:#d8332e}
@@ -44,6 +44,10 @@ h2{font-size:25px;word-break:keep-all;overflow-wrap:anywhere}
 .go{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
 .play{background:#fff;color:var(--ink);font-weight:900;font-size:18px;text-decoration:none;border-radius:28px;padding:11px 30px}
 .play::after{content:"";position:absolute;inset:0;z-index:0}
+/* いちばん上の大きなカード */
+.big .pic{aspect-ratio:16/11}.big .pic img{object-position:50% 50%}
+@media(min-width:600px){.big{grid-column:1/-1}}
+@media(min-width:760px){.big{flex-direction:row}.big .pic{flex:0 0 58%}.big .txt{padding:28px 32px 30px;justify-content:center}.big h2{font-size:clamp(28px,3.4vw,40px)}.big .txt p{font-size:18px;margin:14px 0 18px}.big .txt .for{font-size:15px}.big .go{margin-top:0}}
 /* 打鍵道場の絵 */
 .type{background:#eef1f4;color:#1a2236;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;text-align:center;padding:0 5%;container-type:inline-size}
 .type b{font:900 14cqw/1.1 "Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;white-space:nowrap}
@@ -57,6 +61,16 @@ h2{font-size:25px;word-break:keep-all;overflow-wrap:anywhere}
 </style>
 <!-- 作品を増やすときは <article>…</article> を1つコピーして、絵・題名・説明・リンクを変えるだけ -->
 <main class="in" id="games">
+
+  <article class="big" style="background:#7d1f38">
+    <div class="pic"><img src="img/joya.jpg" width="1376" height="753" alt="雪の夜のお寺。小坊主が鐘をつこうとしていて、煩悩の人魂が漂っている"></div>
+    <div class="txt">
+      <h2>除夜の鐘<wbr>チャレンジ</h2>
+      <p>年越しまで60秒。長押しで引いて、ちょうどいいところではなす。108個の煩悩を祓いきれるか！？</p>
+      <p class="for">スマホ・パソコン</p>
+      <div class="go"><a class="play" href="https://macky-bone.github.io/joya-no-kane/" aria-label="除夜の鐘チャレンジで遊ぶ">あそぶ</a></div>
+    </div>
+  </article>
 
   <article style="background:#0a6f6d">
     <div class="pic"><img src="img/iiwake.jpg" width="832" height="1040" alt="カラフルなカプセルが入ったガチャガチャの機械"></div>
