@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>mackey</title>
-<meta name="description" content="雑みくじ、除夜の鐘チャレンジ、言い訳ガチャ、鏡もちタワー、クリスマスツリーかざり、打鍵道場。ブラウザですぐ遊べる無料のゲームとツール。">
-<meta name="claude:search" content="自作ブラウザゲームを大きな絵のカードで紹介する入口ページ。雑みくじ、除夜の鐘チャレンジ、言い訳ガチャ、鏡もちタワー、クリスマスツリーかざり、打鍵道場の6つを選んでそのまま遊べる。黄色い背景に色とりどりのポスターが並ぶ、ゲーム一覧・ポートフォリオ。">
+<meta name="description" content="ほめるだけの機械、雑みくじ、除夜の鐘チャレンジ、言い訳ガチャ、鏡もちタワー、クリスマスツリーかざり、打鍵道場。ブラウザですぐ遊べる無料のゲームとツール。">
+<meta name="claude:search" content="自作ブラウザゲームを大きな絵のカードで紹介する入口ページ。ほめるだけの機械、雑みくじ、除夜の鐘チャレンジ、言い訳ガチャ、鏡もちタワー、クリスマスツリーかざり、打鍵道場の7つを選んでそのまま遊べる。黄色い背景に色とりどりのポスターが並ぶ、ゲーム一覧・ポートフォリオ。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Old+Mincho:wght@900&display=swap">
 <style>
 :root{color-scheme:light;--bg:#ffd02e;--ink:#2a1a12;--red:#d8332e}
@@ -49,6 +49,7 @@ h2{font-size:25px;word-break:keep-all;line-break:strict}
 @media(min-width:600px){.big{grid-column:1/-1}}
 @media(min-width:760px) and (max-width:1039px){.big{flex-direction:row}.big .pic{flex:0 0 58%}.big .txt{padding:28px 32px 30px;justify-content:center}.big h2{font-size:clamp(28px,3.4vw,40px)}.big .txt p{font-size:18px;margin:14px 0 18px}.big .txt .for{font-size:15px}.big .go{margin-top:0}}
 @media(min-width:1040px){.big{grid-column:span 2}.big .txt{padding:22px 26px 24px}.big h2{font-size:32px}.big .txt p{font-size:17px}.big .txt .for{font-size:14px}}
+@media(min-width:1040px){.big.first{grid-column:1/-1;flex-direction:row}.first .pic{flex:0 0 56%}.first .txt{padding:28px 36px;justify-content:center}.first h2{font-size:40px}.first .txt p{font-size:18px}.first .go{margin-top:0}}
 /* 打鍵道場の絵 */
 .type{background:#eef1f4;color:#1a2236;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;text-align:center;padding:0 5%;container-type:inline-size}
 .type b{font:900 14cqw/1.1 "Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;white-space:nowrap}
@@ -62,6 +63,16 @@ h2{font-size:25px;word-break:keep-all;line-break:strict}
 </style>
 <!-- 作品を増やすときは <article>…</article> を1つコピーして、絵・題名・説明・リンクを変えるだけ -->
 <main class="in" id="games">
+
+  <article class="big first" style="background:#5a41b8">
+    <div class="pic"><img src="img/home.jpg" width="1280" height="800" alt="紙吹雪の中で、黄色いロボットが両手をあげてほめている"></div>
+    <div class="txt">
+      <h2>ほめるだけの<wbr>機械</h2>
+      <p>息をしているだけで、全力でほめてくれるロボット。押すほど大げさになります。名前入りの表彰状も出ます。</p>
+      <p class="for">スマホ・パソコン（声が出ます）</p>
+      <div class="go"><a class="play" href="https://macky-bone.github.io/home-machine/" aria-label="ほめるだけの機械にほめられる">ほめられる</a></div>
+    </div>
+  </article>
 
   <article class="big" style="background:#2b2b2b">
     <div class="pic"><img src="img/zatsumikuji.jpg" width="1280" height="880" alt="ノートに描いた落書き。段ボールのおみくじ箱と、赤い鳥居と、見ているハト"></div>
