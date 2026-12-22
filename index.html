@@ -29,26 +29,20 @@ header p{margin:0;font-weight:900;font-size:clamp(16px,2vw,20px)}
 </div></header>
 
 <style>
-#games{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,2.4vw,30px);padding-bottom:clamp(32px,5vw,60px)}
-@media(min-width:600px){#games{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1040px){#games{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
-article{position:relative;background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 7px 0 #d99b00;transition:transform .16s,box-shadow .16s}
+/* カードは全部同じ形。絵は正方形、文は2〜3行、ボタンは「あそぶ」でそろえる */
+#games{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2vw,24px);padding-bottom:clamp(32px,5vw,60px)}
+@media(min-width:480px){#games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){#games{grid-template-columns:repeat(4,minmax(0,1fr))}}
+article{position:relative;color:#fff;border-radius:22px;overflow:hidden;display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;box-shadow:0 7px 0 #d99b00;transition:transform .16s,box-shadow .16s}
 article:hover{transform:translateY(-6px);box-shadow:0 13px 0 #d99b00}
-.pic{aspect-ratio:4/5;overflow:hidden}
-.pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.txt{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1;color:#fff}
-h2{font-size:25px;word-break:keep-all;line-break:strict}
-@media(min-width:1040px){h2{font-size:21px}}
-.txt p{margin:8px 0 14px;font-weight:700}
-.for{font-size:14px;margin:0 0 14px!important;opacity:.95}
-.go{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
-.play{background:#fff;color:var(--ink);font-weight:900;font-size:18px;text-decoration:none;border-radius:28px;padding:11px 30px}
-.play::after{content:"";position:absolute;inset:0;z-index:0}
-/* いちばん上の大きなカード */
-.big .pic{aspect-ratio:16/11}.big .pic img{object-position:50% 50%}
-@media(min-width:600px){.big{grid-column:1/-1}}
-@media(min-width:760px) and (max-width:1039px){.big{flex-direction:row}.big .pic{flex:0 0 58%}.big .txt{padding:28px 32px 30px;justify-content:center}.big h2{font-size:clamp(28px,3.4vw,40px)}.big .txt p{font-size:18px;margin:14px 0 18px}.big .txt .for{font-size:15px}.big .go{margin-top:0}}
-@media(min-width:1040px){.big{grid-column:span 2}.big .txt{padding:22px 26px 24px}.big h2{font-size:32px}.big .txt p{font-size:17px}.big .txt .for{font-size:14px}}
+.pic{aspect-ratio:1;overflow:hidden}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+article>:not(.pic){margin-inline:18px}
+h2{font-size:22px;margin-top:16px;align-self:center;word-break:keep-all;line-break:strict}
+article p{margin-block:7px 0;font-weight:700;font-size:16px;line-height:1.55}
+article .for{font-size:14px;margin-top:10px}
+.play{justify-self:start;margin-block:12px 20px;background:#fff;color:var(--ink);font-weight:900;font-size:18px;text-decoration:none;border-radius:28px;padding:10px 30px}
+.play::after{content:"";position:absolute;inset:0}
 /* 打鍵道場の絵 */
 .type{background:#eef1f4;color:#1a2236;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;text-align:center;padding:0 5%;container-type:inline-size}
 .type b{font:900 14cqw/1.1 "Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;white-space:nowrap}
@@ -60,77 +54,63 @@ h2{font-size:25px;word-break:keep-all;line-break:strict}
 .keys kbd{width:7.4cqw;height:7.4cqw;border-radius:1.6cqw;background:#fff;box-shadow:0 .9cqw 0 #c3ccd8}
 .keys .on{background:#2a46c9;box-shadow:0 .9cqw 0 #172b8a}
 </style>
-<!-- 作品を増やすときは <article>…</article> を1つコピーして、絵・題名・説明・リンクを変えるだけ -->
+<!-- 作品を増やすときは <article>…</article> を1つコピーして、色・絵（正方形）・題名・説明・リンクを変えるだけ -->
 <main class="in" id="games">
 
-  <article class="big" style="background:#a8420d">
-    <div class="pic"><img src="img/shikaku.jpg" width="1280" height="880" alt="「二度寝検定 準1級」と「一級ネギ切り士」の資格証"></div>
-    <div class="txt">
-      <h2>どうでもいい<wbr>資格証</h2>
-      <p>名前を入れると「二度寝検定 準1級」などが交付されます。自分で資格を作って贈るのもOK。効力はありません。</p>
-      <p class="for">スマホ・パソコン</p>
-      <div class="go"><a class="play" href="https://macky-bone.github.io/doudemoii-shikaku/" aria-label="どうでもいい資格証をもらう">もらう</a></div>
-    </div>
+  <article style="background:#a8420d">
+    <div class="pic"><img src="img/shikaku.jpg" width="900" height="900" alt="「二度寝検定 準1級」と「一級ネギ切り士」の資格証"></div>
+    <h2>どうでもいい<wbr>資格証</h2>
+    <p>名前を入れると「二度寝検定 準1級」などがもらえる。効力はありません。</p>
+    <p class="for">スマホ・パソコン</p>
+    <a class="play" href="https://macky-bone.github.io/doudemoii-shikaku/" aria-label="どうでもいい資格証であそぶ">あそぶ</a>
   </article>
 
-  <article class="big" style="background:#5a41b8">
-    <div class="pic"><img src="img/home.jpg" width="1280" height="800" alt="紙吹雪の中で、黄色いロボットが両手をあげてほめている"></div>
-    <div class="txt">
-      <h2>褒めマシーン</h2>
-      <p>息をしているだけで、全力でほめてくれるロボット。押すほど大げさになります。名前入りの表彰状も出ます。</p>
-      <p class="for">スマホ・パソコン（声が出ます）</p>
-      <div class="go"><a class="play" href="https://macky-bone.github.io/home-machine/" aria-label="褒めマシーンにほめられる">ほめられる</a></div>
-    </div>
+  <article style="background:#5a41b8">
+    <div class="pic"><img src="img/home.jpg" width="900" height="900" alt="紙吹雪の中で、黄色いロボットが両手をあげてほめている"></div>
+    <h2>褒めマシーン</h2>
+    <p>息をしているだけで、全力で褒めてくれるロボット。声と表彰状つき。</p>
+    <p class="for">スマホ・パソコン</p>
+    <a class="play" href="https://macky-bone.github.io/home-machine/" aria-label="褒めマシーンであそぶ">あそぶ</a>
   </article>
 
-  <article class="big" style="background:#2b2b2b">
-    <div class="pic"><img src="img/zatsumikuji.jpg" width="1280" height="880" alt="ノートに描いた落書き。段ボールのおみくじ箱と、赤い鳥居と、見ているハト"></div>
-    <div class="txt">
-      <h2>雑みくじ</h2>
-      <p>運勢は「大吉の隣」、待ち人は「来る。多い」。中身がとことん雑なおみくじ。当たりません。</p>
-      <p class="for">スマホ・パソコン</p>
-      <div class="go"><a class="play" href="https://macky-bone.github.io/zatsumikuji/" aria-label="雑みくじを引く">ひく</a></div>
-    </div>
+  <article style="background:#2b2b2b">
+    <div class="pic"><img src="img/zatsumikuji.jpg" width="900" height="900" alt="ノートに描いた落書き。段ボールのおみくじ箱と、赤い鳥居と、見ているハト"></div>
+    <h2>雑みくじ</h2>
+    <p>運勢は「大吉の隣」。中身がとことん雑なおみくじ。当たりません。</p>
+    <p class="for">スマホ・パソコン</p>
+    <a class="play" href="https://macky-bone.github.io/zatsumikuji/" aria-label="雑みくじであそぶ">あそぶ</a>
   </article>
 
-  <article class="big" style="background:#7d1f38">
-    <div class="pic"><img src="img/joya.jpg" width="1376" height="753" alt="雪の夜のお寺。小坊主が鐘をつこうとしていて、煩悩の人魂が漂っている"></div>
-    <div class="txt">
-      <h2>除夜の鐘<wbr>チャレンジ</h2>
-      <p>年越しまで60秒。長押しで引いて、ちょうどいいところではなす。108個の煩悩を祓いきれるか！？</p>
-      <p class="for">スマホ・パソコン</p>
-      <div class="go"><a class="play" href="https://macky-bone.github.io/joya-no-kane/" aria-label="除夜の鐘チャレンジで遊ぶ">あそぶ</a></div>
-    </div>
+  <article style="background:#7d1f38">
+    <div class="pic"><img src="img/joya.jpg" width="900" height="900" alt="雪の夜のお寺。小坊主が鐘をつこうとしていて、煩悩の人魂が漂っている"></div>
+    <h2>除夜の鐘<wbr>チャレンジ</h2>
+    <p>年越しまで60秒。タイミングよく鐘をついて、108個の煩悩を祓おう。</p>
+    <p class="for">スマホ・パソコン</p>
+    <a class="play" href="https://macky-bone.github.io/joya-no-kane/" aria-label="除夜の鐘チャレンジであそぶ">あそぶ</a>
   </article>
 
   <article style="background:#0a6f6d">
-    <div class="pic"><img src="img/iiwake.jpg" width="832" height="1040" alt="カラフルなカプセルが入ったガチャガチャの機械"></div>
-    <div class="txt">
-      <h2>言い訳ガチャ</h2>
-      <p>困った場面を選んで回すと、しょうもない言い訳が出てくる。全72種、効果は保証しません。</p>
-      <p class="for">スマホ・パソコン</p>
-      <div class="go"><a class="play" href="https://macky-bone.github.io/iiwake-gacha/" aria-label="言い訳ガチャで遊ぶ">あそぶ</a></div>
-    </div>
+    <div class="pic"><img src="img/iiwake.jpg" width="900" height="900" alt="カラフルなカプセルが入ったガチャガチャの機械"></div>
+    <h2>言い訳ガチャ</h2>
+    <p>困ったときに回すと、しょうもない言い訳が出てくる。全72種。</p>
+    <p class="for">スマホ・パソコン</p>
+    <a class="play" href="https://macky-bone.github.io/iiwake-gacha/" aria-label="言い訳ガチャであそぶ">あそぶ</a>
   </article>
 
   <article style="background:#c22d29">
-    <div class="pic"><img src="img/kagami.jpg" width="832" height="1030" alt="富士山の前で、鶴がみかんを運び、お餅が4段積まれている"></div>
-    <div class="txt">
-      <h2>鏡もちタワー</h2>
-      <p>鶴が運ぶお餅を落として、高く積もう。みかんをのせて5秒たえたらクリア！</p>
-      <p class="for">スマホ・パソコン</p>
-      <div class="go"><a class="play" href="https://macky-bone.github.io/kagami-tower/" aria-label="鏡もちタワーで遊ぶ">あそぶ</a></div>
-    </div>
+    <div class="pic"><img src="img/kagami.jpg" width="900" height="900" alt="富士山の前で、鶴がみかんを運び、お餅が高く積まれている"></div>
+    <h2>鏡もちタワー</h2>
+    <p>鶴が運ぶお餅を高く積もう。みかんをのせて5秒たえたらクリア。</p>
+    <p class="for">スマホ・パソコン</p>
+    <a class="play" href="https://macky-bone.github.io/kagami-tower/" aria-label="鏡もちタワーであそぶ">あそぶ</a>
   </article>
 
   <article style="background:#176048">
-    <div class="pic"><img src="img/xmas.jpg" width="832" height="1040" alt="雪の夜、ライトが光る飾りつけたクリスマスツリー"></div>
-    <div class="txt">
-      <h2>クリスマスツリー<wbr>かざり</h2>
-      <p>好きなかざりをつけて、ライトを灯そう。できたツリーは写真に残せます。</p>
-      <p class="for">スマホ・パソコン</p>
-      <div class="go"><a class="play" href="https://macky-bone.github.io/xmas-tree/" aria-label="クリスマスツリーかざりで遊ぶ">あそぶ</a></div>
-    </div>
+    <div class="pic"><img src="img/xmas.jpg" width="900" height="900" alt="雪の夜、ライトが光る飾りつけたクリスマスツリー"></div>
+    <h2>クリスマス<wbr>ツリーかざり</h2>
+    <p>好きなかざりをつけて、ライトを灯そう。写真にも残せます。</p>
+    <p class="for">スマホ・パソコン</p>
+    <a class="play" href="https://macky-bone.github.io/xmas-tree/" aria-label="クリスマスツリーかざりであそぶ">あそぶ</a>
   </article>
 
   <article style="background:#2a46c9">
@@ -138,12 +118,10 @@ h2{font-size:25px;word-break:keep-all;line-break:strict}
       <b>なんしよっと？</b><span>＝ 何してるの？（博多弁）</span><code><i>nan</i><u>s</u>hiyotto</code>
       <div class="keys"><div><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd></div><div><kbd></kbd><kbd class="on"></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd></div><div><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd></div></div>
     </div>
-    <div class="txt">
-      <h2>打鍵道場<wbr><span style="white-space:nowrap">～九州編～</span></h2>
-      <p>九州の方言をローマ字で打つタイピングゲーム。意味も一緒に覚えられるばい。</p>
-      <p class="for">パソコンのキーボードがおすすめ</p>
-      <div class="go"><a class="play" href="https://macky-bone.github.io/daken-dojyo-kyushu/" aria-label="打鍵道場 九州編で遊ぶ">あそぶ</a></div>
-    </div>
+    <h2>打鍵道場<wbr>～九州編～</h2>
+    <p>九州の方言を打つタイピングゲーム。意味も一緒に覚えられるばい。</p>
+    <p class="for">パソコン向け</p>
+    <a class="play" href="https://macky-bone.github.io/daken-dojyo-kyushu/" aria-label="打鍵道場～九州編～であそぶ">あそぶ</a>
   </article>
 
 </main>
